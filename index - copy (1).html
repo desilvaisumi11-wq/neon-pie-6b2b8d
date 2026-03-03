@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiss Papa - Alles Gueti</title>
+
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #3a0d5f, #6a0dad, #b185db);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navigation */
+nav {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    text-align: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+nav button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    margin: 0 15px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+/* Sections */
+section {
+    display: none;
+    padding: 140px 20px 60px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.active {
+    display: block;
+    opacity: 1;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    margin: 20px auto;
+    padding: 40px;
+    border-radius: 30px;
+    max-width: 900px;
+    backdrop-filter: blur(15px);
+}
+
+/* Moving Login Title */
+.login-title span {
+    display: inline-block;
+    font-size: 64px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    animation: floatLogin 3s ease-in-out infinite;
+}
+
+.login-title span:nth-child(odd) {
+    animation-delay: 0.2s;
+}
+
+.login-title span:nth-child(even) {
+    animation-delay: 0.4s;
+}
+
+@keyframes floatLogin {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Animated Main Title */
+.animated-title span {
+    display: inline-block;
+    font-size: 42px;
+    font-weight: bold;
+    animation: floatLetter 3s ease-in-out infinite;
+}
+
+@keyframes floatLetter {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+button.mainBtn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: white;
+    color: black;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button.mainBtn:hover {
+    transform: scale(1.08);
+}
+
+/* Falling Hearts */
+.heart {
+    position: fixed;
+    top: -20px;
+    animation: fallDown linear forwards;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes fallDown {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.bigText {
+    font-size: 60px;
+    font-weight: 800;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+#countdown {
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" style="height:100vh; display:flex; flex-direction:column; justify-content:center; text-align:center;">
+    <h1 class="login-title" id="loginTitle"></h1>
+    <p>Dieser Moment ist nur für dich bestimmt.</p>
+    <p>Gib dein Geburtsdatum ein (TTMMJJJJ)</p>
+    <input type="password" id="passwordInput" style="padding:10px; border-radius:8px;">
+    <br>
+    <button class="mainBtn" onclick="checkPassword()">Öffnen</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="website" style="display:none;">
+
+<nav>
+    <button onclick="showPage('home')">Start</button>
+    <button onclick="showPage('love')">Für dich</button>
+    <button onclick="showPage('message')">Nachricht</button>
+</nav>
+
+<section id="home" class="active">
+    <div class="card">
+        <div class="animated-title" id="animatedTitle"></div>
+        <h2>Heinz Stadler - Swiss Papa</h2>
+        <p>Ein Mensch mit Stärke, Ruhe und Herz.</p>
+        <div id="countdown"></div>
+    </div>
+</section>
+
+<section id="love">
+    <div class="card">
+        <div class="bigText">Love you & </div>
+        <div class="bigText" style="animation-delay:1.5s;">Nandiamma</div>
+    </div>
+</section>
+
+<section id="message">
+    <div class="card">
+        <h2>E persönlechi Nachricht</h2>
+        <p>
+        Danke für deine Geduld.<br>
+        Danke für deine Unterstützung.<br>
+        Danke, dass du immer da warst.
+        </p>
+
+        <p style="margin-top:20px;">
+        Deine Art, Verantwortung zu tragen und gleichzeitig Wärme zu zeigen,
+        macht dich besonders.
+        </p>
+
+        <button class="mainBtn" onclick="showSecret()">Nur für dich</button>
+        <p id="secret" style="display:none; margin-top:20px; font-weight:bold;">
+        Ich bi so dankbar,dass du immer fur mich da bisch.
+        </p>
+    </div>
+</section>
+
+<footer>
+Mit viel Liebi gmacht vo Isumi
+</footer>
+
+</div>
+
+<script>
+
+const correctPassword = "04031964";
+const birthdayDate = new Date("2026-03-04T00:00:00");
+
+/* LOGIN TITLE LETTER SPLIT */
+const loginText = "Privater Zugang";
+const loginContainer = document.getElementById("loginTitle");
+loginText.split("").forEach(letter => {
+    const span = document.createElement("span");
+    span.textContent = letter;
+    loginContainer.appendChild(span);
+});
+
+/* MAIN TITLE LETTER SPLIT */
+const text = "Alles Gueti zum 62. Geburtstag";
+const titleContainer = document.getElementById("animatedTitle");
+text.split("").forEach(letter => {
+    const span = document.createElement("span");
+    span.textContent = letter;
+    titleContainer.appendChild(span);
+});
+
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    if(input === correctPassword) {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("website").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "Falsches Datum";
+    }
+}
+
+function showPage(pageId) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+}
+
+function showSecret() {
+    document.getElementById("secret").style.display = "block";
+}
+
+/* Countdown */
+setInterval(function(){
+    const now = new Date().getTime();
+    const distance = birthdayDate - now;
+
+    if (distance < 0) {
+        document.getElementById("countdown").innerHTML =
+        "Heute ist dein Tag.";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((distance%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+        days + " Tage " + hours + " Stunden " + minutes + " Minuten " + seconds + " Sekunden";
+},1000);
+
+/* Falling Hearts Everywhere */
+setInterval(function() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💜";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}, 500);
+
+</script>
+
+</body>
+</html>
